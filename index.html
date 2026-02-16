@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>See How Much You Could Save | JG Wentworth Debt Relief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  /* JG Wentworth Brand Greens */
+  --brand-green: #1B976A;
+  --brand-green-dark: #147A55;
+  --brand-green-deep: #0E5E41;
+  --brand-green-light: #22B57E;
+  --brand-green-pale: #E8F5EF;
+  --brand-green-wash: #F2FAF6;
+
+  /* Greys */
+  --grey-900: #1A1F26;
+  --grey-800: #2D3440;
+  --grey-700: #3E4756;
+  --grey-600: #545F73;
+  --grey-500: #6E7B91;
+  --grey-400: #94A0B4;
+  --grey-300: #B8C1CF;
+  --grey-200: #D6DBE4;
+  --grey-100: #ECEEF2;
+  --grey-50: #F5F6F8;
+
+  /* Functional */
+  --cta-green: #1B976A;
+  --cta-green-hover: #147A55;
+  --cta-green-glow: rgba(27, 151, 106, 0.3);
+  --cta-alt: #E8841A;
+  --cta-alt-hover: #D4740F;
+  --cta-alt-glow: rgba(232, 132, 26, 0.3);
+  --gold-star: #F5B731;
+  --check-green: #1B976A;
+  --white: #FFFFFF;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, sans-serif;
+
+  --shadow-sm: 0 1px 3px rgba(26, 31, 38, 0.06);
+  --shadow-card: 0 4px 24px rgba(26, 31, 38, 0.07), 0 1px 4px rgba(26, 31, 38, 0.04);
+  --shadow-card-hover: 0 8px 40px rgba(26, 31, 38, 0.1), 0 2px 8px rgba(26, 31, 38, 0.05);
+  --shadow-cta: 0 4px 16px var(--cta-green-glow);
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --radius-lg: 14px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--grey-900);
+  background: var(--white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ========== TRUST BAR ========== */
+.trust-bar {
+  background: var(--grey-900);
+  padding: 9px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.trust-bar-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: rgba(255,255,255,0.75);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.trust-bar-item .stars { color: var(--gold-star); font-size: 11px; letter-spacing: 1px; }
+.trust-bar-item .rating { color: var(--white); font-weight: 700; }
+.trust-bar-divider { width: 1px; height: 14px; background: rgba(255,255,255,0.12); }
+
+/* ========== HEADER ========== */
+.header {
+  background: var(--white);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--grey-100);
+}
+
+.logo-img {
+  height: 28px;
+  width: auto;
+}
+
+.phone-cta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--brand-green);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 9px 18px;
+  border: 2px solid var(--brand-green);
+  border-radius: 50px;
+  transition: all 0.2s ease;
+}
+
+.phone-cta:hover {
+  background: var(--brand-green);
+  color: var(--white);
+}
+
+.phone-cta svg { flex-shrink: 0; }
+
+.phone-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--grey-500);
+  display: block;
+  line-height: 1;
+  margin-bottom: 1px;
+  letter-spacing: 0.03em;
+}
+
+/* ========== HERO ========== */
+.hero {
+  background: var(--grey-50);
+  padding: 44px 24px 52px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle diagonal texture */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    repeating-linear-gradient(
+      120deg,
+      transparent,
+      transparent 60px,
+      rgba(27, 151, 106, 0.015) 60px,
+      rgba(27, 151, 106, 0.015) 61px
+    );
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -100px; right: -60px;
+  width: 360px; height: 360px;
+  background: radial-gradient(circle, rgba(27, 151, 106, 0.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 700;
+  color: var(--grey-900);
+  line-height: 1.18;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+
+.hero h1 .highlight {
+  color: var(--brand-green);
+  position: relative;
+  display: inline-block;
+}
+
+.hero h1 .highlight::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 0; right: 0;
+  height: 3px;
+  background: var(--brand-green);
+  border-radius: 2px;
+  opacity: 0.3;
+}
+
+.hero-sub {
+  font-size: clamp(15.5px, 2.3vw, 18px);
+  color: var(--grey-600);
+  margin-bottom: 28px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.hero-sub strong {
+  color: var(--grey-800);
+  font-weight: 600;
+}
+
+/* Benefits */
+.benefits {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.benefit {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--grey-800);
+}
+
+.benefit-check {
+  width: 21px; height: 21px;
+  background: var(--brand-green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.benefit-check svg { width: 12px; height: 12px; color: white; }
+
+/* ========== FORM CARD ========== */
+.form-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 38px 34px 34px;
+  max-width: 580px;
+  margin: 0 auto;
+  border: 1px solid var(--grey-200);
+  transition: box-shadow 0.3s ease;
+  position: relative;
+}
+
+.form-card:hover { box-shadow: var(--shadow-card-hover); }
+
+/* Progress */
+.progress-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--grey-100);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 20%;
+  background: linear-gradient(90deg, var(--brand-green), var(--brand-green-light));
+  border-radius: 4px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form-card h2 {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--grey-900);
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.form-step-label {
+  font-size: 13px;
+  color: var(--grey-500);
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+/* Debt amount buttons */
+.debt-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.debt-btn {
+  background: var(--white);
+  border: 2px solid var(--grey-200);
+  border-radius: var(--radius);
+  padding: 15px 10px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--grey-800);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  position: relative;
+}
+
+.debt-btn:hover {
+  border-color: var(--brand-green);
+  background: var(--brand-green-wash);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(27, 151, 106, 0.1);
+}
+
+.debt-btn.selected {
+  border-color: var(--brand-green);
+  background: var(--brand-green-pale);
+  color: var(--brand-green-deep);
+  box-shadow: 0 0 0 1px var(--brand-green);
+}
+
+.debt-btn.selected::after {
+  content: '\2713';
+  position: absolute;
+  top: 6px; right: 8px;
+  font-size: 11px;
+  color: var(--brand-green);
+  font-weight: 700;
+}
+
+/* Debt type icons */
+.debt-type-grid {
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.debt-type-grid.active { display: grid; }
+
+.type-btn {
+  background: var(--white);
+  border: 2px solid var(--grey-200);
+  border-radius: var(--radius);
+  padding: 16px 6px 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+  font-family: var(--font-body);
+}
+
+.type-btn:hover {
+  border-color: var(--brand-green);
+  transform: translateY(-1px);
+}
+
+.type-btn.selected {
+  border-color: var(--brand-green);
+  background: var(--brand-green-pale);
+}
+
+.type-icon { font-size: 26px; margin-bottom: 5px; display: block; }
+.type-label { font-size: 11.5px; font-weight: 600; color: var(--grey-800); line-height: 1.3; }
+
+/* Contact fields */
+.contact-fields {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.contact-fields.active { display: flex; }
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 2px solid var(--grey-200);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  color: var(--grey-900);
+  transition: border-color 0.2s ease;
+  background: var(--white);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--brand-green);
+  box-shadow: 0 0 0 3px rgba(27, 151, 106, 0.1);
+}
+
+.form-input::placeholder { color: var(--grey-400); }
+
+.state-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236E7B91' d='M1.41.59L6 5.17 10.59.59 12 2l-6 6-6-6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+/* CTA */
+.cta-btn {
+  width: 100%;
+  padding: 16px 28px;
+  background: var(--cta-green);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: var(--shadow-cta);
+  letter-spacing: 0.01em;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  transition: left 0.5s ease;
+}
+
+.cta-btn:hover {
+  background: var(--cta-green-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px var(--cta-green-glow);
+}
+
+.cta-btn:hover::before { left: 100%; }
+.cta-btn:active { transform: translateY(0); }
+
+/* Alt CTA (orange) */
+.cta-btn-alt {
+  background: var(--cta-alt);
+  box-shadow: 0 4px 16px var(--cta-alt-glow);
+}
+.cta-btn-alt:hover {
+  background: var(--cta-alt-hover);
+  box-shadow: 0 6px 24px var(--cta-alt-glow);
+}
+
+/* Security */
+.security-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--grey-100);
+}
+
+.security-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--grey-500);
+}
+
+.security-icon {
+  flex-shrink: 0;
+  width: 15px; height: 15px;
+  color: var(--brand-green);
+}
+
+/* ========== BADGE STRIP ========== */
+.badge-strip {
+  background: var(--white);
+  padding: 36px 24px;
+  border-top: 1px solid var(--grey-100);
+  border-bottom: 1px solid var(--grey-100);
+}
+
+.badge-strip-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 36px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+}
+
+.badge-icon {
+  width: 44px; height: 44px;
+  background: var(--brand-green-pale);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-bottom: 3px;
+}
+
+.badge-name { font-size: 14px; font-weight: 700; color: var(--grey-900); }
+.badge-detail { font-size: 11.5px; color: var(--grey-500); font-weight: 500; }
+
+/* ========== HOW IT WORKS ========== */
+.how-section {
+  background: var(--brand-green-deep);
+  padding: 60px 24px;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.how-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(34, 181, 126, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(255, 255, 255, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Subtle grid pattern */
+.how-section::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.how-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-green-light);
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.how-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 44px;
+  line-height: 1.2;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  position: relative;
+}
+
+.steps::before {
+  content: '';
+  position: absolute;
+  top: 26px;
+  left: 16%; right: 16%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand-green-light), rgba(255,255,255,0.1), var(--brand-green-light));
+  opacity: 0.3;
+}
+
+.step { text-align: center; position: relative; }
+
+.step-num {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand-green-light), var(--brand-green));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 4px 16px rgba(27, 151, 106, 0.35);
+}
+
+.step h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+
+.step p {
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.5;
+  max-width: 230px;
+  margin: 0 auto;
+}
+
+/* ========== TESTIMONIALS ========== */
+.testimonials {
+  background: var(--grey-50);
+  padding: 60px 24px;
+}
+
+.testimonials-inner { max-width: 940px; margin: 0 auto; }
+
+.testimonials h2 {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 700;
+  color: var(--grey-900);
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 20px;
+}
+
+.testimonial-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--grey-100);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.testimonial-stars { color: var(--gold-star); font-size: 15px; letter-spacing: 2px; margin-bottom: 10px; }
+
+.testimonial-amounts {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--grey-100);
+}
+
+.amount-block { display: flex; flex-direction: column; }
+
+.amount-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--grey-500);
+  font-weight: 600;
+  margin-bottom: 1px;
+}
+
+.amount-value {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.amount-enrolled { color: var(--grey-800); }
+.amount-resolved { color: var(--brand-green); }
+
+.testimonial-quote {
+  font-size: 14px;
+  color: var(--grey-700);
+  line-height: 1.6;
+  margin-bottom: 12px;
+  font-style: italic;
+}
+
+.testimonial-author { font-size: 13px; font-weight: 600; color: var(--grey-900); }
+.testimonial-location { font-size: 12px; color: var(--grey-500); font-weight: 400; }
+
+/* ========== FAQ ========== */
+.faq-section {
+  background: var(--white);
+  padding: 60px 24px;
+}
+
+.faq-inner { max-width: 660px; margin: 0 auto; }
+
+.faq-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 700;
+  color: var(--grey-900);
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.faq-item { border-bottom: 1px solid var(--grey-100); }
+
+.faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 18px 40px 18px 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--grey-900);
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.faq-question:hover { color: var(--brand-green); }
+
+.faq-question::after {
+  content: '+';
+  position: absolute;
+  right: 0; top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--grey-400);
+  transition: transform 0.3s ease;
+}
+
+.faq-item.open .faq-question::after { content: '\2212'; color: var(--brand-green); }
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), padding 0.35s ease;
+}
+
+.faq-item.open .faq-answer { max-height: 300px; padding: 0 0 18px 0; }
+
+.faq-answer p { font-size: 14px; color: var(--grey-600); line-height: 1.7; }
+
+/* ========== FINAL CTA ========== */
+.final-cta {
+  background: var(--grey-900);
+  padding: 60px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.final-cta::before {
+  content: '';
+  position: absolute;
+  top: -40%; left: -10%;
+  width: 50%; height: 180%;
+  background: radial-gradient(ellipse, rgba(27, 151, 106, 0.08) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.final-cta-inner {
+  max-width: 540px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.final-cta h2 {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.final-cta p {
+  font-size: 16px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 24px;
+}
+
+.final-cta .cta-btn {
+  max-width: 360px;
+  margin: 0 auto;
+  display: block;
+}
+
+.final-reassurance {
+  margin-top: 14px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  background: var(--grey-50);
+  padding: 28px 24px;
+  text-align: center;
+  border-top: 1px solid var(--grey-100);
+}
+
+.footer-logo { height: 22px; margin-bottom: 14px; opacity: 0.5; }
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  font-size: 12px;
+  color: var(--grey-500);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(--brand-green); }
+
+.footer-legal {
+  font-size: 10.5px;
+  color: var(--grey-400);
+  max-width: 780px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ========== STICKY MOBILE CTA ========== */
+.sticky-cta {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--white);
+  padding: 10px 18px;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+  z-index: 100;
+  border-top: 1px solid var(--grey-100);
+}
+
+.sticky-cta .cta-btn { font-size: 15px; padding: 13px 20px; }
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero h1 { animation: fadeUp 0.6s ease-out; }
+.hero-sub { animation: fadeUp 0.6s ease-out 0.08s both; }
+.benefits { animation: fadeUp 0.6s ease-out 0.16s both; }
+.form-card { animation: fadeUp 0.6s ease-out 0.24s both; }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .trust-bar { gap: 10px; padding: 7px 14px; }
+  .trust-bar-item { font-size: 10.5px; }
+  .trust-bar-divider { display: none; }
+
+  .header { padding: 10px 16px; }
+  .logo-img { height: 22px; }
+  .phone-cta { font-size: 13px; padding: 7px 12px; }
+  .phone-label { display: none; }
+
+  .hero { padding: 28px 16px 36px; }
+
+  .benefits {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .form-card { padding: 30px 18px 26px; }
+
+  .debt-buttons {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .debt-type-grid { grid-template-columns: repeat(2, 1fr); }
+  .field-row { grid-template-columns: 1fr; }
+
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .steps::before { display: none; }
+
+  .badge-strip-inner { gap: 20px; }
+  .testimonial-grid { grid-template-columns: 1fr; }
+
+  .sticky-cta { display: block; }
+  .final-cta { padding-bottom: 90px; }
+  .footer { padding-bottom: 74px; }
+}
+
+@media (max-width: 480px) {
+  .trust-bar-item { font-size: 9.5px; }
+  .debt-btn { padding: 13px 8px; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== TRUST BAR ===== -->
+<div class="trust-bar">
+  <div class="trust-bar-item">
+    <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+    <span>Google</span>
+    <span class="rating">4.6</span>
+    <span>(10,000+ reviews)</span>
+  </div>
+  <div class="trust-bar-divider"></div>
+  <div class="trust-bar-item">
+    <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+    <span>ConsumerAffairs</span>
+    <span class="rating">4.82</span>
+    <span>(56,000+ reviews)</span>
+  </div>
+  <div class="trust-bar-divider"></div>
+  <div class="trust-bar-item">
+    <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+    <span>Trustpilot</span>
+    <span class="rating">4.8</span>
+    <span>(41,000+ reviews)</span>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <a href="#">
+    <img src="/mnt/user-data/uploads/JG-Wentworth-logo-header__1_.svg" alt="JG Wentworth" class="logo-img">
+  </a>
+  <a href="tel:8885551234" class="phone-cta">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <span>
+      <span class="phone-label">Talk to a Specialist</span>
+      (888) 555-1234
+    </span>
+  </a>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1>See How Much You Could <span class="highlight">Save</span></h1>
+    <p class="hero-sub">Join <strong>850,000+ Americans</strong> who've resolved their debt &mdash; for a fraction of what they owed. No upfront fees, ever.</p>
+
+    <div class="benefits">
+      <div class="benefit">
+        <div class="benefit-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        Reduce payments by up to 40%
+      </div>
+      <div class="benefit">
+        <div class="benefit-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        Debt-free in 24&ndash;48 months
+      </div>
+      <div class="benefit">
+        <div class="benefit-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        No upfront fees
+      </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card" id="formCard">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+      <!-- Step 1 -->
+      <div id="step1">
+        <h2>How much debt do you owe?</h2>
+        <p class="form-step-label">Step 1 of 3 &mdash; Takes less than 60 seconds</p>
+        <div class="debt-buttons">
+          <button class="debt-btn" data-amount="7500-14999" onclick="selectDebt(this)">$7,500 &ndash; $14,999</button>
+          <button class="debt-btn" data-amount="15000-24999" onclick="selectDebt(this)">$15,000 &ndash; $24,999</button>
+          <button class="debt-btn" data-amount="25000-39999" onclick="selectDebt(this)">$25,000 &ndash; $39,999</button>
+          <button class="debt-btn" data-amount="40000-59999" onclick="selectDebt(this)">$40,000 &ndash; $59,999</button>
+          <button class="debt-btn" data-amount="60000-99999" onclick="selectDebt(this)">$60,000 &ndash; $99,999</button>
+          <button class="debt-btn" data-amount="100000+" onclick="selectDebt(this)">$100,000+</button>
+        </div>
+        <button class="cta-btn" id="step1Cta" onclick="goToStep(2)" disabled>See My Savings &rarr;</button>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="step2" style="display:none;">
+        <h2>What type of debt do you have?</h2>
+        <p class="form-step-label">Step 2 of 3 &mdash; Select all that apply</p>
+        <div class="debt-type-grid active">
+          <button class="type-btn" onclick="toggleType(this)">
+            <span class="type-icon">&#128179;</span>
+            <span class="type-label">Credit Card</span>
+          </button>
+          <button class="type-btn" onclick="toggleType(this)">
+            <span class="type-icon">&#127973;</span>
+            <span class="type-label">Medical Bills</span>
+          </button>
+          <button class="type-btn" onclick="toggleType(this)">
+            <span class="type-icon">&#127974;</span>
+            <span class="type-label">Personal Loans</span>
+          </button>
+          <button class="type-btn" onclick="toggleType(this)">
+            <span class="type-icon">&#128203;</span>
+            <span class="type-label">Other Debt</span>
+          </button>
+        </div>
+        <button class="cta-btn" onclick="goToStep(3)">Continue &rarr;</button>
+      </div>
+
+      <!-- Step 3 -->
+      <div id="step3" style="display:none;">
+        <h2>Where should we send your savings estimate?</h2>
+        <p class="form-step-label">Step 3 of 3 &mdash; Your free estimate is almost ready</p>
+        <div class="contact-fields active">
+          <div class="field-row">
+            <input type="text" class="form-input" placeholder="First name" autocomplete="given-name">
+            <input type="text" class="form-input" placeholder="Last name" autocomplete="family-name">
+          </div>
+          <input type="email" class="form-input" placeholder="Email address" autocomplete="email">
+          <input type="tel" class="form-input" placeholder="Phone number" autocomplete="tel">
+          <select class="form-input state-select">
+            <option value="" disabled selected>Select your state</option>
+            <option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option>
+            <option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option>
+            <option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option>
+            <option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option>
+            <option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option>
+            <option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option>
+            <option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option>
+            <option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option>
+            <option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option>
+            <option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option>
+            <option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option>
+            <option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option>
+            <option>Wisconsin</option><option>Wyoming</option>
+          </select>
+        </div>
+        <button class="cta-btn" onclick="submitForm()">Get My Free Estimate &rarr;</button>
+        <p style="font-size:10.5px; color: var(--grey-400); text-align:center; margin-top:10px; line-height:1.5;">By clicking, you agree to our <a href="#" style="color: var(--grey-600);">Privacy Policy</a> and consent to receive calls/texts. Msg &amp; data rates may apply.</p>
+      </div>
+
+      <!-- Security -->
+      <div class="security-strip">
+        <div class="security-item">
+          <svg class="security-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span><strong>Won't impact your credit score</strong> to check options</span>
+        </div>
+        <div class="security-item">
+          <svg class="security-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Your info is protected with 256-bit encryption</span>
+        </div>
+        <div class="security-item">
+          <svg class="security-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+          <span>We'll never share your info without approval</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BADGES ===== -->
+<div class="badge-strip">
+  <div class="badge-strip-inner">
+    <div class="badge">
+      <div class="badge-icon">&#128176;</div>
+      <div class="badge-name">Money</div>
+      <div class="badge-detail">#1 Debt Relief Company</div>
+    </div>
+    <div class="badge">
+      <div class="badge-icon">&#128240;</div>
+      <div class="badge-name">Forbes Advisor</div>
+      <div class="badge-detail">Best of 2025</div>
+    </div>
+    <div class="badge">
+      <div class="badge-icon">&#128737;&#65039;</div>
+      <div class="badge-name">BBB</div>
+      <div class="badge-detail">A+ Accredited</div>
+    </div>
+    <div class="badge">
+      <div class="badge-icon">&#127942;</div>
+      <div class="badge-name">Trusted Since 1991</div>
+      <div class="badge-detail">30+ Years of Service</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="how-section">
+  <div class="how-inner">
+    <div class="section-label">How It Works</div>
+    <h2>Three Simple Steps to Debt Freedom</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Get Your Free Estimate</h3>
+        <p>Answer a few quick questions and see how much you could save &mdash; in under 2 minutes.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Review Your Custom Plan</h3>
+        <p>A certified debt specialist builds a plan tailored to your situation and goals.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Become Debt-Free</h3>
+        <p>Resolve your debt for a fraction of what you owe &mdash; typically in 24 to 48 months.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials">
+  <div class="testimonials-inner">
+    <div class="section-label" style="color: var(--brand-green);">Real Results</div>
+    <h2>People Like You Are Getting Out of Debt</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="testimonial-amounts">
+          <div class="amount-block">
+            <span class="amount-label">Enrolled Debt</span>
+            <span class="amount-value amount-enrolled">$47,200</span>
+          </div>
+          <div class="amount-block">
+            <span class="amount-label">Resolved For</span>
+            <span class="amount-value amount-resolved">$21,400</span>
+          </div>
+        </div>
+        <p class="testimonial-quote">"I was drowning in credit card debt and didn't know where to turn. Within 30 months, my debt was completely resolved. I finally feel like I can breathe again."</p>
+        <div class="testimonial-author">Sarah M. <span class="testimonial-location">&middot; Texas</span></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="testimonial-amounts">
+          <div class="amount-block">
+            <span class="amount-label">Enrolled Debt</span>
+            <span class="amount-value amount-enrolled">$32,800</span>
+          </div>
+          <div class="amount-block">
+            <span class="amount-label">Resolved For</span>
+            <span class="amount-value amount-resolved">$15,100</span>
+          </div>
+        </div>
+        <p class="testimonial-quote">"The whole process was straightforward. My specialist walked me through everything and I never felt pressured. Saved over $17,000 &mdash; I still can't believe it."</p>
+        <div class="testimonial-author">Marcus T. <span class="testimonial-location">&middot; Florida</span></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="testimonial-amounts">
+          <div class="amount-block">
+            <span class="amount-label">Enrolled Debt</span>
+            <span class="amount-value amount-enrolled">$68,500</span>
+          </div>
+          <div class="amount-block">
+            <span class="amount-label">Resolved For</span>
+            <span class="amount-value amount-resolved">$31,200</span>
+          </div>
+        </div>
+        <p class="testimonial-quote">"I thought bankruptcy was my only option. This program gave me a real alternative. Two years later, I'm debt-free and rebuilding my credit."</p>
+        <div class="testimonial-author">Jennifer L. <span class="testimonial-location">&middot; California</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <div class="section-label" style="color: var(--brand-green);">Common Questions</div>
+    <h2>Got Questions? We've Got Answers.</h2>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">Is debt relief legitimate?</button>
+      <div class="faq-answer"><p>Yes. Debt relief (also called debt settlement or debt negotiation) is a legitimate, FTC-regulated process. Reputable companies cannot charge upfront fees before settling your debt. Look for companies with BBB accreditation, strong customer reviews, and membership in industry associations like the IAPDA or AFCC.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">Will this affect my credit score?</button>
+      <div class="faq-answer"><p>Checking your options and getting a free estimate has no impact on your credit score. During the program, your credit may be temporarily affected. However, many clients find their credit improves after becoming debt-free, and the long-term benefit of resolving your debt typically outweighs the short-term impact.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">What types of debt qualify?</button>
+      <div class="faq-answer"><p>Most unsecured debts qualify, including credit card debt, medical bills, personal loans, private student loans, and collections accounts. Secured debts like mortgages and auto loans typically do not qualify. Your specialist will review your specific situation during your free consultation.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">Are there any upfront fees?</button>
+      <div class="faq-answer"><p>No. By law, debt relief companies cannot charge fees before they successfully negotiate and settle your debt. You only pay after results are delivered. There are no hidden fees, enrollment fees, or monthly maintenance charges.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">How long does the program take?</button>
+      <div class="faq-answer"><p>Most clients complete the program in 24 to 48 months, depending on the amount of debt enrolled and individual circumstances. Your debt specialist will give you a realistic timeline during your free consultation based on your specific situation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final-cta">
+  <div class="final-cta-inner">
+    <h2>Ready to See How Much You Could Save?</h2>
+    <p>Your free, no-obligation savings estimate is just 60 seconds away.</p>
+    <button class="cta-btn" onclick="window.scrollTo({top: document.getElementById('formCard').offsetTop - 20, behavior: 'smooth'})">Get My Free Estimate &rarr;</button>
+    <p class="final-reassurance">No credit impact &middot; No upfront fees &middot; No obligation</p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <img src="/mnt/user-data/uploads/JG-Wentworth-logo-header__1_.svg" alt="JG Wentworth" class="footer-logo">
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Use</a>
+    <a href="#">Disclaimers</a>
+    <a href="#">Contact Us</a>
+    <a href="#">About Us</a>
+  </div>
+  <p class="footer-legal">
+    &copy; 2025 JG Wentworth. All rights reserved. Debt resolution program results vary. Not all debts are eligible for enrollment. Results depend on your specific financial situation and the creditor. Not available in all states. Please consult with a tax professional regarding potential tax implications of settled debt. The use of debt resolution services will likely adversely affect your creditworthiness, may result in you being subject to collections or being sued by creditors, and may increase the outstanding balances of your enrolled accounts due to the accrual of fees and interest.
+  </p>
+</footer>
+
+<!-- ===== STICKY MOBILE CTA ===== -->
+<div class="sticky-cta" id="stickyCta">
+  <button class="cta-btn" onclick="window.scrollTo({top: document.getElementById('formCard').offsetTop - 20, behavior: 'smooth'})">See My Savings &rarr;</button>
+</div>
+
+<script>
+let selectedDebt = null;
+let currentStep = 1;
+
+function selectDebt(btn) {
+  document.querySelectorAll('.debt-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedDebt = btn.dataset.amount;
+  const cta = document.getElementById('step1Cta');
+  cta.disabled = false;
+  cta.style.opacity = '1';
+}
+
+function toggleType(btn) { btn.classList.toggle('selected'); }
+
+function goToStep(step) {
+  currentStep = step;
+  document.getElementById('step1').style.display = step === 1 ? 'block' : 'none';
+  document.getElementById('step2').style.display = step === 2 ? 'block' : 'none';
+  document.getElementById('step3').style.display = step === 3 ? 'block' : 'none';
+  document.getElementById('progressFill').style.width = { 1: '20%', 2: '55%', 3: '90%' }[step];
+  document.getElementById('formCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function submitForm() {
+  document.getElementById('formCard').innerHTML = '\
+    <div style="text-align:center; padding: 36px 18px;">\
+      <div style="width:60px; height:60px; background: var(--brand-green); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 18px;">\
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>\
+      </div>\
+      <h2 style="font-family: var(--font-display); font-size: 24px; color: var(--grey-900); margin-bottom: 10px;">You\'re All Set!</h2>\
+      <p style="font-size: 15px; color: var(--grey-600); margin-bottom: 6px;">A certified debt specialist will contact you shortly with your personalized savings estimate.</p>\
+      <p style="font-size: 13px; color: var(--grey-400);">Average call back time: under 5 minutes</p>\
+    </div>\
+  ';
+}
+
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+const stickyCta = document.getElementById('stickyCta');
+const formCard = document.getElementById('formCard');
+function checkSticky() {
+  if (window.innerWidth > 768) { stickyCta.style.display = 'none'; return; }
+  const rect = formCard.getBoundingClientRect();
+  stickyCta.style.display = (rect.top < window.innerHeight && rect.bottom > 0) ? 'none' : 'block';
+}
+window.addEventListener('scroll', checkSticky, { passive: true });
+window.addEventListener('resize', checkSticky);
+document.getElementById('step1Cta').style.opacity = '0.5';
+</script>
+
+</body>
+</html>
